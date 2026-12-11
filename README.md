@@ -4,7 +4,7 @@
 
 ## 直接运行
 
-本机构建后双击 `release/StudioClock-1.0.1-windows-x64/StudioClock.exe`。
+本机构建后双击 `release/StudioClock-1.0.2-windows-x64/StudioClock.exe`。
 
 面向 Windows 10 / 11 x64，依赖系统 WebView2 Runtime，无需 Node.js、Rust、服务器或网络连接。C 运行库静态链接。具体规则、快捷键见 [使用说明](docs/USER_GUIDE.md)。
 
@@ -53,7 +53,7 @@ npm run release            # 单测、生产构建、EXE、ZIP、SHA-256
 
 ## Android 平板版
 
-平板安装包位于 `release/StudioClock-1.0.1-android/StudioClock-1.0.1-android.apk`。Android 8.0 及以上，系统 WebView 90+；支持横竖屏、原生全屏、屏幕常亮、离线使用。复用 Vue 界面与全部计时逻辑，采用 Android 系统 WebView 容器，不需要 Rust / NDK。
+平板安装包位于 `release/StudioClock-1.0.2-android/StudioClock-1.0.2-android.apk`。Android 8.0 及以上，系统 WebView 90+；支持横竖屏、原生全屏、屏幕常亮、离线使用。复用 Vue 界面与全部计时逻辑，采用 Android 系统 WebView 容器，不需要 Rust / NDK。
 
 安装、签名备份和构建方式见 [Android 使用说明](docs/ANDROID.md)。运行 `npm run android:release` 生成签名 Release APK；构建不会覆盖已发布的 Windows EXE。
 

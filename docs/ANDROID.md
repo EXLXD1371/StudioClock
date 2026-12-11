@@ -2,7 +2,7 @@
 
 ## 安装与运行
 
-将 `StudioClock-1.0.1-android.apk` 发送或复制到平板，在平板文件管理器中打开并按系统提示安装。应用名称为“演播时钟”。1.0.1 删除了指定的五处提示文字，沿用原发布签名，可覆盖安装 1.0.0。这是可直接侧载安装的签名 Release APK。
+将 `StudioClock-1.0.2-android.apk` 发送或复制到平板，在平板文件管理器中打开并按系统提示安装。应用名称为“演播时钟”。1.0.2 放大了下排三个红色时钟，沿用原发布签名，可覆盖安装 1.0.1。这是可直接侧载安装的签名 Release APK。
 
 支持 Android 8.0（API 26）及以上，系统 Android System WebView 需为 90 或更新版本。APK 不含 CPU 专属原生库，同一份包适用于常见 ARM / ARM64 / x86 / x86_64 设备。无需另装 Windows WebView2。
 
@@ -27,7 +27,7 @@ Android 使用轻量原生 WebView 容器，并与 Windows 版共享 `src/` 下�
 
 SDK / JDK 优先使用参数和环境变量；未指定时先查找 Visual Studio 共享安装目录，SDK 还会检查用户目录中的 `Android/Sdk`，最后才使用项目 `.runtime` 缓存。Gradle 位于 `.runtime/android-tools/gradle-8.13`，可通过 `-GradlePath` 指定其他安装位置。`-Offline` 让 Gradle 只使用本机依赖缓存；`-UseMirror` 也用于匹配之前镜像仓库的缓存。需要联网代理时传入 `-Proxy http://127.0.0.1:端口`，只影响本次构建。
 
-发布脚本执行单测、Vue Android 构建、Gradle Release 构建、Android Lint、APK 签名校验，然后将产物和 SHA-256 写入 `release/StudioClock-1.0.1-android/`。
+发布脚本执行单测、Vue Android 构建、Gradle Release 构建、Android Lint、APK 签名校验，然后将产物和 SHA-256 写入 `release/StudioClock-1.0.2-android/`。
 
 签名密钥位于 `android/signing/studio-clock-release.jks`，密码配置在 `android/keystore.properties`；二者均不进入 Git 或发布目录。请妥善备份这两个文件，后续覆盖安装更新必须使用同一签名密钥。不要只保留 APK 后删除密钥。
 
@@ -35,4 +35,4 @@ SDK / JDK 优先使用参数和环境变量；未指定时先查找 Visual Studi
 
 平板横竖屏布局和前端 Android 控件通过模拟桥接的浏览器测试验证；这些测试不等同于 Android 真机验证。本次未进行平板实机安装测试，实际构建、签名和静态检查结果见项目发布验证记录。
 
-验证记录：`docs/ANDROID_VALIDATION.md`。1.0.1 发布构建、签名校验和 35 项自动测试已通过；Android Lint 为 0 错误、3 条 API / 依赖版本更新提示。
+验证记录：`docs/ANDROID_VALIDATION.md`。

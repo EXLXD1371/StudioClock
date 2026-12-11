@@ -84,3 +84,32 @@ test('all resources load locally with no script errors or horizontal overflow', 
   expect(errors).toEqual([])
   expect(external).toEqual([])
 })
+
+test('red clock readouts fill the cards even with multi-digit hours', async ({ page }) => {
+  await page.evaluate(() => {
+    const key = 'studio-clock.state.v1'
+    const state = JSON.parse(localStorage.getItem(key)!)
+    state.scheduleAt = Date.now() + 12345 * 3600000
+    state.stopwatch.accumulatedMs = 365 * 3600000
+    localStorage.setItem(key, JSON.stringify(state))
+  })
+  await page.reload()
+  await expect(page.getByTestId('countdown')).toHaveText('12345:00:00')
+  await expect(page.getByTestId('stopwatch-time')).toHaveText('365:00:00')
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [360, 760, 1120, 2048]) {
+    await page.setViewportSize({ width, height: 1104 })
+    const ratios = await page.locator('.metric-digits').evaluateAll(elements =>
+      elements.map(element => {
+        const text = document.createRange()
+        text.selectNodeContents(element)
+        return text.getBoundingClientRect().width / element.clientWidth
+      })
+    )
+    expect(ratios).toHaveLength(3)
+    for (const ratio of ratios) {
+      expect(ratio).toBeGreaterThan(0.9)
+      expect(ratio).toBeLessThanOrEqual(1)
+    }
+  }
+})

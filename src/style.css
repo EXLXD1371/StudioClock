@@ -70,8 +70,19 @@ h1 { font-size: 23px; letter-spacing: .4px; font-weight: 500; }
 .metric-heading .panel-label svg { color: #8c9a9e; }
 .small-icon { border: 0; display: grid; place-items: center; background: transparent; padding: 3px; color: #788b92; border-radius: 4px; }
 .small-icon:hover { color: var(--green); background: #21302b; }
-.metric-digits { font-size: clamp(27px, 3.4vw, 49px); margin: 17px 0 12px; color: var(--red); letter-spacing: -1.5px; }
-.metric-digits.long-time { font-size: clamp(23px, 2.8vw, 42px); }
+.metric-card { container-type: inline-size; }
+.metric-digits {
+  /* WebView 90 uses the viewport estimate. Newer engines measure the card. */
+  --metric-font: min(5.2vw, 84px);
+  font-size: calc(var(--metric-font) * 8 / var(--time-length, 8));
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  margin: 14px 0 10px;
+  color: var(--red);
+}
+@supports (font-size: 1cqw) {
+  .metric-digits { --metric-font: 20cqw; }
+}
 .schedule-link { display: flex; align-items: center; color: #91a0a7; font-size: 11px; height: 18px; }
 .schedule-link { padding: 0; gap: 9px; border: 0; background: transparent; color: #bbc4c6; }
 .schedule-link span { color: #82949c; }
@@ -153,8 +164,6 @@ footer { display: flex; align-items: center; justify-content: space-between; bor
 .is-fullscreen .hero-digits { font-size: clamp(45px, 6.4vw, 115px); }
 .is-fullscreen .hero-digits.long-time { font-size: clamp(35px, 5.5vw, 95px); }
 .is-fullscreen .clock-pane { padding-top: 30px; padding-bottom: 35px; }
-.is-fullscreen .metric-digits { font-size: clamp(30px, 4.3vw, 70px); }
-.is-fullscreen .metric-digits.long-time { font-size: clamp(25px, 3.6vw, 60px); }
 @media (min-height: 900px) and (min-width: 1000px) {
   main { padding-top: 42px; }
   .page-heading { margin-bottom: 32px; }
@@ -169,7 +178,6 @@ footer { display: flex; align-items: center; justify-content: space-between; bor
   .clock-pane { padding: 22px 22px; }
   .hero-digits { font-size: 5.2vw; }
   .metric-card { padding: 16px 17px 18px; }
-  .metric-digits { font-size: 3.5vw; }
   .control-row { gap: 12px; }
   .control-actions { margin-left: 4px; }
   .independent-hint { font-size: 9px; }
@@ -204,8 +212,9 @@ footer { display: flex; align-items: center; justify-content: space-between; bor
   .metric-heading .panel-label { gap: 5px; }
   .metric-heading .panel-label h2 { font-size: 11px; }
   .metric-heading .panel-label svg, .countdown-unit, .small-icon { display: none; }
-  .metric-digits, .is-fullscreen .metric-digits { font-size: 3.8vw; letter-spacing: -1px; }
-  .metric-digits.long-time, .is-fullscreen .metric-digits.long-time { font-size: 3.2vw; }
+  @supports not (font-size: 1cqw) {
+    .metric-digits { --metric-font: 4.6vw; }
+  }
   .schedule-link { font-size: 9px; gap: 3px; height: auto; line-height: 1.8; }
   .schedule-link span { display: none; }
   .control-row { flex-wrap: wrap; gap: 15px; padding: 18px 0; }
@@ -241,8 +250,6 @@ footer { display: flex; align-items: center; justify-content: space-between; bor
   .is-android .clock-pane { padding: 24px 30px; }
   .is-android .hero-digits { font-size: clamp(64px, 10vw, 115px); margin: 18px 0; }
   .is-android .hero-digits.long-time { font-size: 8.5vw; }
-  .is-android .metric-digits { font-size: 3.7vw; }
-  .is-android .metric-digits.long-time { font-size: 3vw; }
   .is-android .controls { margin-top: 28px; }
   .is-android .control-row { padding-top: 20px; padding-bottom: 20px; }
 }
@@ -252,8 +259,7 @@ footer { display: flex; align-items: center; justify-content: space-between; bor
   .is-android .clock-pane { padding-top: 16px; padding-bottom: 16px; }
   .is-android .hero-digits { font-size: 5.1vw; margin: 12px 0; }
   .is-android .hero-digits.long-time { font-size: 4.4vw; }
-  .is-android .metric-digits { font-size: 3.1vw; margin: 10px 0 8px; }
-  .is-android .metric-digits.long-time { font-size: 2.7vw; }
+  .is-android .metric-digits { margin: 10px 0 8px; }
   .is-android .metric-card { padding-top: 12px; padding-bottom: 12px; }
   .is-android .control-row { padding-top: 9px; padding-bottom: 9px; }
   .is-android .controls { margin-top: 12px; }

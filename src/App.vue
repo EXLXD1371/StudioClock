@@ -178,11 +178,11 @@ onUnmounted(() => {
         </article>
         <article class="metric-card">
           <div class="metric-heading"><span class="panel-label"><Timer :size="16" /><h2>计时时长</h2></span><span v-if="stopwatchRunning" class="recording-dot" title="独立计时中"></span></div>
-          <div class="digits metric-digits" :class="{ 'long-time': stopwatchTime.length > 8 }" data-testid="stopwatch-time">{{ stopwatchTime }}</div>
+          <div class="digits metric-digits" :style="{ '--time-length': stopwatchTime.length }" data-testid="stopwatch-time">{{ stopwatchTime }}</div>
         </article>
         <article class="metric-card countdown-card" :class="{ imminent: secondsRemaining > 0 && secondsRemaining <= 60 }">
           <div class="metric-heading"><span class="panel-label"><Radio :size="16" /><h2>距离开播</h2></span><span class="countdown-unit">{{ secondsRemaining > 0 ? '倒计时' : '已到点' }}</span></div>
-          <div class="digits metric-digits" :class="{ 'long-time': countdown.length > 8 }" data-testid="countdown">{{ countdown }}</div>
+          <div class="digits metric-digits" :style="{ '--time-length': countdown.length }" data-testid="countdown">{{ countdown }}</div>
           <div class="countdown-track"><div :style="{ width: `${Math.min(100, Math.max(0, (1 - secondsRemaining / 3600) * 100))}%` }"></div></div>
         </article>
       </section>

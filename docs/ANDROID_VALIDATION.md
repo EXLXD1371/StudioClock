@@ -1,3 +1,8 @@
+# Android 1.0.2 发布验证
+
+- Release APK 的 versionName 为 1.0.2，versionCode 为 3。Gradle 构建、Lint 和 APK v2 签名校验通过，签名证书 SHA-256 与 1.0.1 相同。
+- Edge 模拟 Android 桥接测试覆盖 1280 × 800 和 960 × 600 横屏、800 × 1280 和 768 × 1024 竖屏。数字和控制区均在视口内。本次验证未包含 Android 实机安装。
+
 # Android 1.0.1 发布验证
 
 日期：2026-11-26。
